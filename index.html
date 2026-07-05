@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>汤姆猫｜高级追鼠工程师</title>
+  <meta name="description" content="汤姆猫的炫酷互动 HTML 简历：高级追鼠工程师 / 家庭安防观察员。" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --bg-2: #101a33;
+      --card: rgba(12, 24, 48, 0.72);
+      --card-strong: rgba(19, 33, 64, 0.9);
+      --line: rgba(255, 255, 255, 0.14);
+      --text: #f6f8ff;
+      --muted: #aeb9d9;
+      --gold: #ffd166;
+      --orange: #ff8a3d;
+      --cyan: #55e6ff;
+      --pink: #ff5fa2;
+      --green: #8cffb7;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+      --radius: 28px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(85, 230, 255, 0.24), transparent 28rem),
+        radial-gradient(circle at 90% 12%, rgba(255, 95, 162, 0.22), transparent 30rem),
+        radial-gradient(circle at 65% 85%, rgba(255, 209, 102, 0.18), transparent 28rem),
+        linear-gradient(135deg, var(--bg), var(--bg-2) 52%, #07101c);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      z-index: -2;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 420px;
+      align-items: center;
+      gap: 42px;
+      padding: 80px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 14px;
+      border: 1px solid rgba(85, 230, 255, .38);
+      border-radius: 999px;
+      background: rgba(85, 230, 255, .08);
+      color: var(--cyan);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 34px rgba(85, 230, 255, .14);
+    }
+
+    h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(3.3rem, 8vw, 7.4rem);
+      line-height: .88;
+      letter-spacing: -.08em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #fff 0%, var(--gold) 30%, var(--orange) 56%, var(--pink) 78%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 18px 70px rgba(255, 138, 61, .18);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      max-width: 760px;
+      color: #dbe4ff;
+      font-size: clamp(1.08rem, 2vw, 1.4rem);
+      line-height: 1.9;
+    }
+
+    .hero-actions, .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 900;
+      background: linear-gradient(135deg, rgba(255, 209, 102, .22), rgba(255, 95, 162, .18));
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover { transform: translateY(-3px); border-color: rgba(255, 209, 102, .7); box-shadow: 0 20px 60px rgba(255, 138, 61, .2); }
+    .button.secondary { background: rgba(255, 255, 255, .06); }
+
+    .avatar-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      isolation: isolate;
+    }
+
+    .avatar-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      border-radius: calc(var(--radius) + 2px);
+      background: conic-gradient(from 180deg, var(--cyan), var(--pink), var(--gold), var(--cyan));
+      opacity: .33;
+      filter: blur(18px);
+      animation: pulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse { from { transform: scale(.98); opacity: .24; } to { transform: scale(1.02); opacity: .5; } }
+
+    .cat {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255,255,255,.18), transparent 22%),
+        linear-gradient(145deg, rgba(85,230,255,.16), rgba(255,95,162,.11));
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 10rem;
+      text-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+
+    .status-pill {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, .2);
+      color: var(--muted);
+    }
+
+    .status-pill strong { display: block; color: var(--text); font-size: 1.35rem; }
+
+    nav {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      margin: -28px auto 42px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 17, 31, .72);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.24);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 10px 14px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    nav a:hover { color: var(--text); background: rgba(255, 255, 255, .09); }
+
+    section { margin: 0 0 34px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      letter-spacing: -.04em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 12px;
+      height: 38px;
+      border-radius: 99px;
+      background: linear-gradient(var(--gold), var(--pink), var(--cyan));
+      box-shadow: 0 0 28px rgba(255, 95, 162, .45);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      grid-column: span 6;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 18px 56px rgba(0, 0, 0, .24);
+      backdrop-filter: blur(14px);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(85, 230, 255, .42); background: var(--card-strong); }
+    .wide { grid-column: 1 / -1; }
+    .third { grid-column: span 4; }
+
+    h2, h3, h4 { margin-top: 0; }
+    h3 { font-size: 1.35rem; }
+    p, li { color: var(--muted); line-height: 1.78; }
+    ul { margin: 0; padding-left: 1.15rem; }
+
+    .chips { margin-top: 18px; }
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #eaf0ff;
+      font-weight: 800;
+    }
+
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cyan), var(--pink), var(--gold)); }
+    .timeline-item { position: relative; margin-bottom: 18px; padding: 18px; border-radius: 22px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); }
+    .timeline-item::before { content: ""; position: absolute; left: -23px; top: 25px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 22px var(--gold); }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .metric { padding: 20px; border-radius: 22px; background: linear-gradient(145deg, rgba(255,209,102,.15), rgba(85,230,255,.08)); border: 1px solid rgba(255,255,255,.12); }
+    .metric strong { display: block; color: var(--gold); font-size: 2rem; }
+    .metric span { color: var(--muted); font-weight: 800; }
+
+    .quote {
+      padding: 36px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,209,102,.18), rgba(255,95,162,.16), rgba(85,230,255,.12));
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      line-height: 1.45;
+      font-weight: 950;
+      letter-spacing: -.04em;
+      text-align: center;
+    }
+
+    footer { padding: 40px 0 70px; color: var(--muted); text-align: center; }
+    a { color: var(--cyan); }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .avatar-card { order: -1; margin-top: 24px; }
+      .card, .third { grid-column: 1 / -1; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      nav { border-radius: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .noise, nav, .hero-actions { display: none; }
+      .hero { min-height: auto; padding: 24px 0; grid-template-columns: 1fr; }
+      .card, .avatar-card, .quote { box-shadow: none; background: #fff; color: #111; border-color: #ddd; }
+      p, li, .muted, .status-pill, .chip { color: #333; }
+      .gradient-text { color: #111; background: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="shell hero">
+    <div>
+      <span class="eyebrow">🐾 Open to work · 听见老鼠笑声后立即到岗</span>
+      <h1><span class="gradient-text">汤姆猫</span><br>高级追鼠工程师</h1>
+      <p class="lead">一只拥有多年跨物种协作经验、强抗压能力与高频失败复盘能力的职业猫。擅长追踪、潜伏、捕鼠策略设计、家庭秩序维护，以及在极端混乱环境中保持体面。</p>
+      <div class="hero-actions">
+        <a class="button" href="mailto:tom.cat@meowmail.example">📮 立即约面</a>
+        <a class="button secondary" href="#projects">🚀 查看代表项目</a>
+      </div>
+      <div class="chips" aria-label="核心标签">
+        <span class="chip">追踪算法顾问</span>
+        <span class="chip">安防专员</span>
+        <span class="chip">家具损耗测试员</span>
+        <span class="chip">敏捷复盘大师</span>
+      </div>
+    </div>
+    <aside class="avatar-card" aria-label="汤姆猫个人名片">
+      <div class="cat" role="img" aria-label="猫头像">😼</div>
+      <div class="status-pill"><span>当前状态<strong>待业中</strong></span><span>物种<strong>猫科</strong></span></div>
+      <div class="status-pill"><span>英文名<strong>Tom Cat</strong></span><span>工作地点<strong>全屋</strong></span></div>
+    </aside>
+  </header>
+
+  <nav class="shell" aria-label="简历导航">
+    <a href="#profile">职业简介</a>
+    <a href="#skills">核心技能</a>
+    <a href="#experience">工作经历</a>
+    <a href="#projects">项目经验</a>
+    <a href="#education">教育奖项</a>
+    <a href="#contact">联系我</a>
+  </nav>
+
+  <main class="shell">
+    <section id="profile">
+      <h2 class="section-title">职业简介</h2>
+      <div class="grid">
+        <article class="card wide">
+          <p>资深家庭猫，长期负责家庭环境中的鼠害治理、食品安全巡查、异常声响定位与危机处理。虽然项目成功率存在波动，但具备极强韧性、持续迭代能力与职业忠诚度。</p>
+          <div class="metrics" aria-label="能力数据">
+            <div class="metric"><strong>100%</strong><span>陷阱触发率</span></div>
+            <div class="metric"><strong>0</strong><span>长期停工记录</span></div>
+            <div class="metric"><strong>∞</strong><span>复盘频率</span></div>
+            <div class="metric"><strong>3s</strong><span>听声响应</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">核心技能</h2>
+      <div class="grid">
+        <article class="card third"><h3>🛰️ 追踪与侦察</h3><p>精通老鼠动线分析、奶酪诱饵布控、洞口蹲守与厨房阴影潜伏，可根据脚印、笑声频率快速判断目标方位。</p></article>
+        <article class="card third"><h3>🧀 陷阱设计</h3><p>熟练使用捕鼠夹、弹簧装置、滑轮系统、胶水、绳索与锅碗瓢盆，具备从方案到部署的一体化执行能力。</p></article>
+        <article class="card third"><h3>💥 危机处理</h3><p>多次面对爆炸、墙体穿透、尾巴着火等突发情况，拥有秒级恢复能力，是猫界敏捷开发代表。</p></article>
+        <article class="card third"><h3>🤝 跨物种沟通</h3><p>长期与老鼠、狗、金丝雀、人类和小鸭子协作，熟悉怒吼、尖叫、翻白眼、摊手、追逐和装死等沟通协议。</p></article>
+        <article class="card third"><h3>🎹 情绪缓和</h3><p>能够在极端不平等谈判环境中保持礼貌，偶尔通过钢琴演奏缓和气氛，降低利益相关方怒气值。</p></article>
+        <article class="card third"><h3>🧪 压力测试</h3><p>成功测试沙发、桌椅、窗帘、钢琴和吊灯在高频冲击下的耐久度，为家庭装修升级提供数据支持。</p></article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">工作经历</h2>
+      <div class="card wide timeline">
+        <div class="timeline-item">
+          <h3>家庭安防部｜首席追鼠官</h3>
+          <p><strong>任职时间：</strong>多年，具体年份因多次撞墙导致记忆模糊</p>
+          <ul>
+            <li>负责住宅范围内的老鼠监控、追捕与威慑。</li>
+            <li>维护厨房、客厅、储藏室等重点区域的食品安全。</li>
+            <li>对异常声响、奶酪消失、饼干减少等事件进行快速响应。</li>
+            <li>定期向主人展示“我已经尽力了”的专业表情。</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <h3>与斯派克犬协同治理项目</h3>
+          <p>在复杂犬猫关系中尝试建立协同机制，推动“共同维护家庭秩序”的目标。组织启示：跨部门合作需明确权责边界，尤其是牙齿边界。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">代表项目</h2>
+      <div class="grid">
+        <article class="card"><h3>智能捕鼠 1.0</h3><p><strong>角色：</strong>产品经理、架构师、测试对象、最终受害者。</p><ul><li>设计以奶酪为核心诱饵的捕鼠链路。</li><li>搭建木板、弹簧、绳索组成的复杂触发系统。</li><li>结论：系统稳定，但目标识别模块仍需优化。</li></ul></article>
+        <article class="card"><h3>家庭声学定位系统</h3><p><strong>目标：</strong>根据老鼠笑声定位其位置。</p><ul><li>监听墙洞、地板、橱柜、奶酪柜等区域异常声响。</li><li>建立“越得意越接近”的经验模型。</li><li>成功定位多次，成功抓捕较少。</li></ul></article>
+        <article class="card"><h3>奶酪诱捕系统建设</h3><p>结合绳索、滑轮、木箱与弹簧装置，实现目标自动捕获。项目结果：目标未捕获，本人被木箱捕获。</p></article>
+        <article class="card"><h3>厨房安全保卫战</h3><p>多次阻止老鼠进入冰箱、餐盘和蛋糕区域。项目结果：蛋糕损失 80%，本人被锅盖击中 3 次。</p></article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">教育背景与荣誉</h2>
+      <div class="grid">
+        <article class="card"><h3>猫和老鼠大学｜追逐与反追逐学院</h3><p><strong>专业：</strong>家庭安防与鼠类行为学</p><div class="chips"><span class="chip">奶酪心理学</span><span class="chip">捕鼠工程基础</span><span class="chip">狗类风险规避</span><span class="chip">失败复盘</span></div></article>
+        <article class="card"><h3>荣誉奖项</h3><ul><li>年度最佳抗压猫</li><li>家庭家具压力测试特别贡献奖</li><li>“差一点就抓到了”多次提名</li><li>客厅混乱制造终身成就奖</li></ul></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="quote">没有抓不到的老鼠，只有还没升级的陷阱。</div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">联系方式</h2>
+      <div class="card wide">
+        <p><strong>邮箱：</strong><a href="mailto:tom.cat@meowmail.example">tom.cat@meowmail.example</a>　<strong>电话：</strong>喵喵喵-喵喵喵-喵喵喵　<strong>GitHub：</strong><a href="https://github.com/tomcat-but-not-the-server">github.com/tomcat-but-not-the-server</a></p>
+        <p>附言：本人不是 Apache Tomcat，虽然也经常崩溃、重启，并且在高并发场景下表现不稳定。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">© 2026 Tom Cat · Resume rendered from Markdown with extra cheese.</footer>
+</body>
+</html>
